@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسار CNC — برنامج تصميم الأبواب والزخارف وتجهيز القص</title>
+<meta name="description" content="مسار CNC: برنامج عربي لتصميم الأبواب والبوابات والدرابزين والزخارف، وتجهيزها للقص على الليزر والبلازما والراوتر. 1050 زخرفة جاهزة، عرض ثلاثي الأبعاد، استخراج الشكل من الصورة، تعشيق وتسعير. السعر 220$.">
+<meta property="og:title" content="مسار CNC — من الفكرة إلى ملف القص">
+<meta property="og:description" content="صمّم الباب، شوفه على بيت الزبون، سعّره، وجهّز ملف القص — من برنامج واحد بالعربي.">
+<meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d10; --bg2:#121419; --card:#16191f; --line:#252a33; --line2:#2f3540;
+  --text:#eef0f3; --muted:#9aa3b0; --dim:#6b7380;
+  --accent:#f0782a; --accent2:#ff9a52; --accentbg:rgba(240,120,42,.12);
+  --ok:#3ecf8e; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(12,13,16,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#c4521a);display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff;box-shadow:0 6px 20px rgba(240,120,42,.35)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:16px;transition:.2s;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:19px;height:19px}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 8px 28px rgba(240,120,42,.32)}
+.btn-p:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-g{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-g:hover{border-color:var(--muted)}
+.btn-sm{padding:9px 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:84px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:720px;background:radial-gradient(closest-side,rgba(240,120,42,.20),transparent 70%);pointer-events:none}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.03)}
+.pill b{color:var(--accent2);font-weight:600}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.22;font-weight:700;margin:22px auto 18px;max-width:900px;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:720px;margin:0 auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:14px;font-size:14px;color:var(--dim)}
+.shot{margin:56px auto 0;max-width:1100px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.shot .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);direction:ltr}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2e333c}
+.shot .bar span{margin-inline:auto;font-size:12px;color:var(--dim)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:56px auto 0}
+.stats div{background:var(--bg2);padding:26px 18px;text-align:center}
+.stats b{display:block;font-size:32px;font-weight:700;color:var(--text)}
+.stats span{font-size:14px;color:var(--muted)}
+
+/* sections */
+section{padding:96px 0}
+.kick{color:var(--accent2);font-weight:600;font-size:15px;letter-spacing:.3px}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;font-weight:700;margin:8px 0 14px}
+.sub{color:var(--muted);max-width:680px;font-size:18px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;position:relative}
+.step .n{width:38px;height:38px;border-radius:10px;background:var(--accentbg);color:var(--accent2);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:88px}
+.feat.flip{grid-template-columns:1.25fr 1fr}
+.feat.flip .txt{order:2}
+.feat h3{font-size:clamp(24px,2.6vw,32px);line-height:1.35;margin:8px 0 12px}
+.feat p{color:var(--muted)}
+.feat ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.feat li:before{content:"";flex:0 0 20px;height:20px;margin-top:4px;border-radius:6px;background:var(--accentbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a52' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.frame{border-radius:var(--r);border:1px solid var(--line2);overflow:hidden;background:var(--bg2);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--accentbg);color:var(--accent2);font-weight:600}
+
+/* grid of cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card div{padding:20px 22px 24px}
+.card h4{font-size:18px;margin-bottom:6px}
+.card p{font-size:15px;color:var(--muted)}
+
+/* small feature list */
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.mini div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mini b{display:block;font-size:16px;margin-bottom:4px}
+.mini span{font-size:14px;color:var(--muted)}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1.05fr 1fr;gap:0;margin-top:48px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.price .l{padding:44px 44px;border-left:1px solid var(--line)}
+.price .r{padding:44px;background:linear-gradient(160deg,rgba(240,120,42,.16),rgba(240,120,42,.02) 60%);display:flex;flex-direction:column;justify-content:center}
+.amount{display:flex;align-items:baseline;gap:10px;direction:ltr;justify-content:flex-end}
+.amount b{font-size:76px;font-weight:700;line-height:1;letter-spacing:-2px}
+.amount small{font-size:22px;color:var(--muted)}
+.price .r p{color:var(--muted);margin:10px 0 26px}
+.price .r .btn{justify-content:center;width:100%;margin-bottom:10px}
+.inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:22px}
+.inc li{display:flex;gap:10px;font-size:15.5px}
+.inc li:before{content:"✓";color:var(--ok);font-weight:700}
+
+/* faq */
+.faq{max-width:820px;margin:44px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 22px}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent2);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);padding-bottom:18px;font-size:16px}
+
+/* final cta */
+.final{margin:0 auto;text-align:center;padding:64px 32px;border-radius:22px;border:1px solid var(--line2);background:radial-gradient(ellipse at 50% 0%,rgba(240,120,42,.22),transparent 65%),var(--bg2)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* downloads */
+.dls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.dl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.dl:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 20px 60px rgba(240,120,42,.12)}
+.dl .cv{background:#0a0b0e;padding:26px 0 0;display:flex;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden;height:300px}
+.dl .cv img{width:auto;height:100%;border-radius:6px 6px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.7);object-fit:cover;object-position:top}
+.dl .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dl h4{font-size:18px;display:flex;align-items:center;gap:9px}
+.dl h4 svg{width:20px;height:20px;color:var(--accent2)}
+.dl p{font-size:15px;color:var(--muted);flex:1}
+.dl .meta{font-size:13px;color:var(--dim)}
+.dl .btn{margin-top:10px;justify-content:center}
+.hero-dl{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.hero-dl a{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--muted);border-bottom:1px dashed var(--line2);padding-bottom:2px}
+.hero-dl a:hover{color:var(--accent2);border-color:var(--accent2)}
+.hero-dl svg{width:17px;height:17px}
+@media (max-width:960px){.dls{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.dls{grid-template-columns:1fr}}
+
+@media (max-width:960px){
+  nav ul{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps,.mini{grid-template-columns:repeat(2,1fr)}
+  .feat,.feat.flip{grid-template-columns:1fr;gap:28px;margin-top:64px}
+  .feat.flip .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .price{grid-template-columns:1fr}
+  .price .l{border-left:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:70px 0}
+  .steps,.mini,.cards,.inc{grid-template-columns:1fr}
+  .price .l,.price .r{padding:30px 24px}
+  nav .btn-g{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><i>M</i>مسار <span class="en">CNC</span></a>
+    <ul>
+      <li><a href="#how">كيف بيشتغل</a></li>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#cut">القص</a></li>
+      <li><a href="#downloads">الكتالوج والدليل</a></li>
+      <li><a href="#price">السعر</a></li>
+      <li><a href="#faq">أسئلة</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="btn btn-g btn-sm wa-trial" href="#">جرّب مجاناً</a>
+    <a class="btn btn-p btn-sm wa-buy" href="#price">اشترِ — <span class="en">$220</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="grid"></div>
+  <div class="wrap">
+    <span class="pill">جديد: <b>استخراج الشكل من الصورة</b> بمعاينة حيّة</span>
+    <h1>من فكرة الزبون إلى <span>ملف القص</span><br>ببرنامج واحد، وبالعربي</h1>
+    <p class="lead">مسار CNC بيصمّم الأبواب والبوابات والدرابزين والزخارف، وبيورجيها على بيت الزبون بالـ 3D، وبيسعّرها، وبيجهّز ملف القص للّيزر والبلازما والراوتر.</p>
+    <div class="cta">
+      <a class="btn btn-p wa-buy" href="#price">احصل على البرنامج — <span class="en">$220</span></a>
+      <a class="btn btn-g wa-trial" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>نسخة تجريبية 14 يوم</a>
+    </div>
+    <p class="note">دفعة وحدة · ويندوز 10 و 11 · عربي وإنجليزي</p>
+    <div class="hero-dl">
+      <a href="files/Masar_CNC_Catalog_2026.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>كتالوج التصاميم (PDF)</a>
+      <a href="files/Masar_CNC_User_Manual_AR.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>دليل المستخدم (PDF)</a>
+    </div>
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>Masar CNC</span></div>
+      <img src="img/hero.webp" alt="واجهة مسار CNC: تصميم باب بزخرفة من المكتبة" width="1500" height="900">
+    </div>
+    <div class="stats">
+      <div><b>1050+</b><span>زخرفة جاهزة بالمكتبة</span></div>
+      <div><b>16</b><span>شكل إطار: قوس، مدبب، مثمن…</span></div>
+      <div><b>3</b><span>ليزر · بلازما · راوتر</span></div>
+      <div><b>2</b><span>لغات، مع دليل F1 مصوّر</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap center">
+    <span class="kick">كيف بيشتغل</span>
+    <h2>أربع خطوات، من غير ما تطلع من البرنامج</h2>
+    <p class="sub">كل الشغل اللي كان موزّع على كذا برنامج وكذا ملف، صار بمكان واحد.</p>
+    <div class="steps" style="text-align:right">
+      <div class="step"><div class="n">1</div><h3>صمّم</h3><p>اختار الإطار والمقاس، وحط زخرفة من المكتبة أو من صورة الزبون.</p></div>
+      <div class="step"><div class="n">2</div><h3>ورجي الزبون</h3><p>عرض 3D، أو حط الباب على صورة بيته، وابعتها عالواتس.</p></div>
+      <div class="step"><div class="n">3</div><h3>سعّر</h3><p>تكلفة الصاج والقص والبروفيلات، وعرض سعر جاهز PDF.</p></div>
+      <div class="step"><div class="n">4</div><h3>اقطع</h3><p>تعشيق على اللوح، فحص، محاكاة، وملف G-code جاهز للماكنة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick">المميزات</span>
+      <h2>كل اللي بتحتاجه ورشة الـ <span class="en">CNC</span> والحدادة</h2>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <span class="tag">التصميم</span>
+        <h3>1050 زخرفة جاهزة، وإطارات على كل شكل</h3>
+        <p>اختار الزخرفة وشوفها داخل الإطار فوراً. كبّر، دوّر، كرّر، اعكس، وحط ميدالية بالنص أو إطار مزخرف حوالين.</p>
+        <ul>
+          <li>16 شكل إطار: مستطيل، قوس، مدبب، مفصّص، مثمن، كتف، وغيرها</li>
+          <li>ميداليات دائرية ونجمة ووردة، وإطار مزخرف ينطوي على الأقواس</li>
+          <li>تلاشي النقشة، تكثيف الحديد، وجسور تمسك القطع الطايرة</li>
+          <li>مولّد نقوش ونصوص عربية على الميدالية</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/fade.webp" alt="تصميم باب بتلاشي النقشة" loading="lazy"></div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <span class="tag">أبواب وبوابات</span>
+        <h3>الباب كامل، من البروفيل للمفصّلة</h3>
+        <p>بتدخل مقاس الفتحة، والبرنامج بيحسب الحلق والدرفة والخلوص، ومكان القفل والمفصّلات، وقائمة القطع.</p>
+        <ul>
+          <li>باب دفّة ودفّتين، بوابات مفصّلة وجرّارة</li>
+          <li>ثقوب القفل والمقبض والعين السحرية بمقاساتها</li>
+          <li>قائمة قطع البروفيلات وتقطيعها على طول القضيب</li>
+        </ul>
+      </div>
+      <div class="duo" style="grid-template-columns:.8fr 1.2fr;align-items:center"><div class="frame"><img src="img/doors_c.webp" alt="باب دفّة بمقاساته ومفصّلاته" loading="lazy"></div><div class="frame"><img src="img/gate_c.webp" alt="بوابة جرّارة بثلاث فتحات" loading="lazy"></div></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <span class="tag">درابزين وبلكونات</span>
+        <h3>درج وبلكون بالمقاس والزاوية</h3>
+        <p>درابزين الدرج بأقسام وزاوية الميلان، وبلكونات الفلل بكذا ضلع، مع الزخرفة والإطار على كل قسم.</p>
+        <ul>
+          <li>أقسام متساوية أو بمقاسات الزبون</li>
+          <li>ميلان بأي زاوية، وقلب أفقي وعمودي</li>
+          <li>مشهد درج وبلكون حقيقي بالـ 3D</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/rail.webp" alt="درابزين درج بأقسام مايلة" loading="lazy"></div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <span class="tag">بيع أسهل</span>
+        <h3>الزبون بيشوف الباب على بيته قبل ما يدفع</h3>
+        <p>عرض ثلاثي الأبعاد مع إضاءة وظل، ومشاهد جاهزة. أو افتح صورة بيت الزبون من الواتس وحط الباب عليها بمكانه، وابعتها إله.</p>
+        <ul>
+          <li>عرض 3D بطبقتين ولون الدهان</li>
+          <li>تركيب الباب على صورة البيت بأربع زوايا</li>
+          <li>نسخ الصورة للواتس بكبسة</li>
+        </ul>
+      </div>
+      <div class="duo" style="grid-template-columns:.75fr 1.25fr;align-items:center"><div class="frame"><img src="img/view3d_c.webp" alt="عرض ثلاثي الأبعاد لمدخل بيت" loading="lazy"></div><div class="frame"><img src="img/house_c.webp" alt="الباب على صورة بيت الزبون" loading="lazy"></div></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <span class="tag">جديد</span>
+        <h3>استخراج الشكل من الصورة — بحواف ناعمة</h3>
+        <p>صورة من كتالوج، لقطة شاشة، أو صورة جوال مايلة. البرنامج بيطلّع الشكل بخطوط ناعمة وزوايا حادة، وانت بتشوف النتيجة وبتعدّل قبل ما تدخلها.</p>
+        <ul>
+          <li>معاينة حيّة: مستوى، نعومة، حذف النقط</li>
+          <li>تعديل الميلان لصور الجوال، وإزالة الظل</li>
+          <li>شيل أي قطعة أو سد أي ثقب بكبسة</li>
+          <li>تحذير من الثقوب الأصغر من قدرة القص</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/trace.webp" alt="شاشة استخراج الشكل من الصورة" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cut" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick">من الشاشة للماكنة</span>
+      <h2>ملف قص نظيف، ولوح ما بيروح هدر</h2>
+      <p class="sub">البرنامج بيفحص التصميم قبل ما يوصل للماكنة، وبيرتّب القطع على اللوح، وبيورجيك القص قبل ما يصير.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><img src="img/nest.webp" alt="تعشيق" loading="lazy"><div><h4>تعشيق على اللوح</h4><p>ترتيب القطع بالتدوير والقلب، وحساب نسبة الاستغلال، واستعمال البواقي من مخزن البواقي.</p></div></div>
+      <div class="card"><img src="img/routersim.webp" alt="محاكاة الراوتر" loading="lazy"><div><h4>راوتر بأدواته</h4><p>مكتبة أدوات، جيوب، حفر V، دخول متدرّج، تابات تمسك القطع، ومحاكاة بتغيير الأداة.</p></div></div>
+      <div class="card"><img src="img/gcode.webp" alt="ملف G-code" loading="lazy"><div><h4>G-code لليزر والبلازما</h4><p>ترتيب القص من الداخل للخارج، تعويض العرض، ملف جاهز يتعدّل ويتراجع داخل البرنامج.</p></div></div>
+      <div class="card"><img src="img/sim.webp" alt="محاكاة القص" loading="lazy"><div><h4>فحص ومحاكاة قبل القص</h4><p>ثقوب أصغر من القص، جسور رفيعة، قطع طايرة: بيلاقيها، وبيورجيك القص خطوة بخطوة.</p></div></div>
+      <div class="card"><img src="img/quote.webp" alt="عرض سعر" loading="lazy" style="object-position:top"><div><h4>عرض سعر للزبون</h4><p>تكلفة الصاج والقص والبروفيلات، وعرض سعر PDF باسم ورشتك.</p></div></div>
+      <div class="card"><img src="img/jobsheet.webp" alt="ورقة شغل" loading="lazy" style="object-position:top"><div><h4>ورقة شغل للورشة</h4><p>المقاسات وقائمة القطع ووقت الماكنة، مطبوعة للعامل.</p></div></div>
+    </div>
+    <div class="mini">
+      <div><b>تصدير DXF و SVG و PNG</b><span>لأي برنامج أو ماكنة ثانية</span></div>
+      <div><b>استيراد DXF و PDF والصور</b><span>شغلك القديم بيضل معك</span></div>
+      <div><b>تقطيع الألواح الكبيرة</b><span>للتصاميم أكبر من سرير الماكنة</span></div>
+      <div><b>نسخ احتياطي وتحديثات</b><span>تنبيه بالتحديث الجديد</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick">حمّل وشوف بنفسك</span>
+      <h2>الكتالوج ودليل المستخدم</h2>
+      <p class="sub">كل تصميم بالكتالوج موجود بمكتبة البرنامج بنفس الاسم، والدليل بيشرح كل شاشة بالصور.</p>
+    </div>
+    <div class="dls">
+      <a class="dl" href="files/Masar_CNC_Catalog_2026.pdf" download>
+        <div class="cv"><img src="img/cover_catalog.webp" alt="غلاف كتالوج التصاميم" loading="lazy"></div>
+        <div class="bd"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>كتالوج التصاميم 2026</h4><p>1052 تصميم بـ 8 مجموعات، كل واحد باسمه ورقمه. ابعته لزبونك يختار منه.</p><span class="meta"><span class="en">PDF</span> · 89 صفحة · <span class="en">16.5 MB</span></span><span class="btn btn-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>حمّل الكتالوج</span></div>
+      </a>
+      <a class="dl" href="files/Masar_CNC_User_Manual_AR.pdf" download>
+        <div class="cv"><img src="img/cover_manual_ar.webp" alt="غلاف دليل المستخدم بالعربي" loading="lazy"></div>
+        <div class="bd"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>دليل المستخدم — عربي</h4><p>من أول تنصيب لحد ما القطعة تطلع من الماكنة، خطوة خطوة بالصور. نفس الدليل اللي بيفتح بـ F1.</p><span class="meta"><span class="en">PDF</span> · 55 صفحة · <span class="en">7 MB</span></span><span class="btn btn-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>حمّل الدليل</span></div>
+      </a>
+      <a class="dl" href="files/Masar_CNC_User_Manual_EN.pdf" download>
+        <div class="cv"><img src="img/cover_manual_en.webp" alt="English user manual cover" loading="lazy"></div>
+        <div class="bd"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg><span class="en">User manual — English</span></h4><p dir="ltr" style="text-align:right">The same illustrated manual in English, for your team or customers abroad.</p><span class="meta en">PDF · 55 pages · 6.8 MB</span><span class="btn btn-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick">السعر</span>
+      <h2>سعر واحد، وكل شي فيه</h2>
+      <p class="sub">مش اشتراك شهري. بتدفع مرة وحدة وبتفعّل البرنامج على جهازك.</p>
+    </div>
+    <div class="price">
+      <div class="l">
+        <h3 style="font-size:24px">مسار <span class="en">CNC</span> — النسخة الكاملة</h3>
+        <ul class="inc">
+          <li>كل أدوات التصميم والأبواب</li>
+          <li>1050+ زخرفة جاهزة</li>
+          <li>درابزين وبلكونات وبوابات</li>
+          <li>عرض 3D وصورة البيت</li>
+          <li>استخراج الشكل من الصورة</li>
+          <li>تعشيق وبواقي ومحاكاة</li>
+          <li>ليزر وبلازما وراوتر</li>
+          <li>تسعير وعرض سعر وورقة شغل</li>
+          <li>دليل F1 عربي وإنجليزي</li>
+          <li>دعم بالعربي على الواتس</li>
+        </ul>
+      </div>
+      <div class="r">
+        <div class="amount"><small>USD</small><b>$220</b></div>
+        <p style="text-align:left">دفعة وحدة · ترخيص لجهاز واحد</p>
+        <a class="btn btn-p wa-buy" href="#">اطلب البرنامج على الواتس</a>
+        <a class="btn btn-g wa-trial" href="#">جرّبه 14 يوم مجاناً</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><span class="kick">أسئلة</span><h2>أسئلة بتتكرر</h2></div>
+    <div class="faq">
+      <details open><summary>على أي ماكنات بيشتغل؟</summary><p>بيطلّع G-code لماكنات الليزر والبلازما، وملفات راوتر بأدواتها. وبيصدّر DXF و SVG لأي برنامج ثاني. إذا ماكنتك إلها شي خاص، ابعتلنا ونتأكد معك قبل ما تشتري.</p></details>
+      <details><summary>كيف بصير التفعيل؟</summary><p>بتنزّل البرنامج وبتبعتلنا «رقم الجهاز» اللي بيطلع بشاشة التفعيل على الواتس. بيوصلك كود تفعيل بيشتغل على جهازك.</p></details>
+      <details><summary>شو بقدر أعمل بالنسخة التجريبية؟</summary><p>14 يوم بكل الأدوات تقريباً. بعدها بتقدر تكمل تصمم، بس الحفظ والتصدير بدهم تفعيل.</p></details>
+      <details><summary>بقدر أضيف زخارفي الخاصة؟</summary><p>أكيد. استورد DXF أو PDF، أو صورة وطلّع منها الشكل، واحفظها بقسم «مخصص» بالمكتبة. وبتضل معك لما تحدّث البرنامج.</p></details>
+      <details><summary>شو بحتاج جهاز؟</summary><p>كمبيوتر ويندوز 10 أو 11 عادي. ما بحتاج إنترنت للشغل اليومي.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>جاهز توفّر وقتك وتبيع أكثر؟</h2>
+      <p class="sub" style="margin:0 auto 28px">ابعتلنا على الواتس، وبنرتّبلك النسخة التجريبية أو التفعيل بأسرع وقت.</p>
+      <div class="cta">
+        <a class="btn btn-p wa-buy" href="#">اشترِ الآن — <span class="en">$220</span></a>
+        <a class="btn btn-g wa-trial" href="#">اطلب نسخة تجريبية</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 مسار <span class="en">CNC</span> · محمد شحاتيت</span>
+    <span><a href="files/Masar_CNC_Catalog_2026.pdf" download>الكتالوج</a> · <a href="files/Masar_CNC_User_Manual_AR.pdf" download>دليل المستخدم</a></span>
+    <span>واتساب: <a class="en wa-trial" href="#">+972 56 970 2858</a></span>
+  </div>
+</footer>
+
+<script>
+  const phone = "972569702858";
+  const link = t => "https://wa.me/" + phone + "?text=" + encodeURIComponent(t);
+  document.querySelectorAll(".wa-buy").forEach(a => { if (a.getAttribute("href") === "#") a.href = link("مرحبا، بدي أشتري برنامج مسار CNC (220$)"); a.target = a.href.startsWith("http") ? "_blank" : ""; });
+  document.querySelectorAll(".wa-trial").forEach(a => { a.href = link("مرحبا، بدي أجرّب برنامج مسار CNC"); a.target = "_blank"; a.rel = "noopener"; });
+</script>
+</body>
+</html>
