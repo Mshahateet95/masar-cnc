@@ -104,6 +104,18 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;font-weight:700;margin:8px 0
 .card p{font-size:15px;color:var(--muted)}
 
 /* small feature list */
+.req{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.req div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px 18px}
+.req svg{width:26px;height:26px;color:var(--accent);margin-bottom:12px}
+.req small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.req b{display:block;font-size:17px;line-height:1.5}
+.req span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.gpu{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:14px;padding:22px 24px}
+.gpu h3{font-size:18px;margin-bottom:10px}
+.gpu ul{list-style:none;display:grid;gap:8px}
+.gpu li{color:var(--muted);font-size:15px;padding-inline-start:22px;position:relative;line-height:1.7}
+.gpu li:before{content:"";position:absolute;inset-inline-start:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.gpu li b{color:var(--text)}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
 .mini div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
 .mini b{display:block;font-size:16px;margin-bottom:4px}
@@ -159,6 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   nav ul{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .steps,.mini{grid-template-columns:repeat(2,1fr)}
+  .req{grid-template-columns:repeat(3,1fr)}
   .feat,.feat.flip{grid-template-columns:1fr;gap:28px;margin-top:64px}
   .feat.flip .txt{order:0}
   .cards{grid-template-columns:1fr 1fr}
@@ -197,6 +210,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .steps{grid-template-columns:1fr 1fr;text-align:right}
   .step{padding:16px 14px}.step .n{width:30px;height:30px;margin-bottom:10px;font-size:15px}.step h3{font-size:17px}.step p{font-size:13.5px;line-height:1.6}
   .mini{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .req{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.req div{padding:16px 14px}.req div:last-child{grid-column:1/-1}.req b{font-size:15.5px}
+  .gpu{padding:18px 16px}.gpu li{font-size:14px}
   .mini div{padding:14px}.mini b{font-size:14.5px}.mini span{font-size:13px}
   .cards,.dls{margin-top:30px}
   .card img{aspect-ratio:16/11}
@@ -223,6 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#cut">القص</a></li>
       <li><a href="#downloads">الكتالوج والدليل</a></li>
       <li><a href="#price">السعر</a></li>
+      <li><a href="#req">المتطلبات</a></li>
       <li><a href="#faq">أسئلة</a></li>
     </ul>
     <span class="sp"></span>
@@ -435,6 +451,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="req" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick">المتطلبات</span>
+      <h2>بيشتغل على أي جهاز ويندوز عادي</h2>
+      <p class="sub">ما بدك كرت شاشة منفصل ولا جهاز غالي. تأكد من جهازك بنص دقيقة.</p>
+    </div>
+    <div class="req">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><small>نظام التشغيل</small><b>ويندوز 10 أو 11</b><span>نسخة 64 بت</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7v10M11 7v10M15 7v10M3 20h18"/></svg><small>الذاكرة (RAM)</small><b>8 جيجا كحد أدنى</b><span>16 جيجا للتصاميم الكبيرة جداً</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 10h4M15 14h4"/></svg><small>كرت الشاشة</small><b>الكرت المدمج بيكفي</b><span>أي كرت بيدعم <span class="en" style="display:inline;margin:0">OpenGL 3.3</span>، بس لعرض الـ <span class="en" style="display:inline;margin:0">3D</span></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><small>المساحة</small><b>تقريباً 600 ميجا</b><span>بعد التنصيب</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><small>الإنترنت</small><b>مش ضروري للشغل</b><span>بس للتحديثات وإرسال طلب التفعيل</span></div>
+    </div>
+    <div class="gpu">
+      <h3>عن كرت الشاشة بالتفصيل</h3>
+      <ul>
+        <li><b>الكرت المدمج بالمعالج بيكفي:</b> زي <span class="en">Intel UHD</span> أو <span class="en">Iris</span> أو <span class="en">AMD Radeon</span> المدمج، اللي موجود بأغلب الأجهزة من حوالي 2015 ولهلّق.</li>
+        <li><b>التصميم والرسم والقص وملف <span class="en">G-code</span></b> ما بيحتاجوا كرت شاشة أبداً.</li>
+        <li><b>جهاز قديم كتير، أو شغّال عن بعد</b> زي <span class="en">AnyDesk</span> أو <span class="en">Remote Desktop</span>؟ شاشة الـ <span class="en">3D</span> بتتحوّل لحالها لعرض بسيط، والبرنامج بيضل شغّال كامل بدون ما يعلّق.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="center"><span class="kick">أسئلة</span><h2>أسئلة بتتكرر</h2></div>
@@ -443,7 +484,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <details><summary>كيف بصير التفعيل؟</summary><p>بتنزّل البرنامج وبتبعتلنا «رقم الجهاز» اللي بيطلع بشاشة التفعيل على الواتس. بيوصلك كود تفعيل بيشتغل على جهازك.</p></details>
       <details><summary>شو بقدر أعمل بالنسخة التجريبية؟</summary><p>14 يوم بكل الأدوات تقريباً. بعدها بتقدر تكمل تصمم، بس الحفظ والتصدير بدهم تفعيل.</p></details>
       <details><summary>بقدر أضيف زخارفي الخاصة؟</summary><p>أكيد. استورد DXF أو PDF، أو صورة وطلّع منها الشكل، واحفظها بقسم «مخصص» بالمكتبة. وبتضل معك لما تحدّث البرنامج.</p></details>
-      <details><summary>شو بحتاج جهاز؟</summary><p>كمبيوتر ويندوز 10 أو 11 عادي. ما بحتاج إنترنت للشغل اليومي.</p></details>
+      <details><summary>شو بحتاج جهاز؟</summary><p>كمبيوتر ويندوز 10 أو 11 عادي (64 بت) و8 جيجا رام، وما بدك كرت شاشة منفصل: الكرت المدمج بيكفي. وما بحتاج إنترنت للشغل اليومي. التفاصيل بقسم <a href="#req" style="color:var(--accent)">المتطلبات</a>.</p></details>
     </div>
   </div>
 </section>
